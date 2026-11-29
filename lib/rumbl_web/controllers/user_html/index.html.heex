@@ -1,0 +1,13 @@
+<Layouts.app flash={@flash}>
+  <h1>Listing Users</h1>
+  
+  <table>
+    <%= for user <- @users do %>
+      <tr>
+        <td><b>{first_name(user)}</b> ({user.id})</td>
+        
+        <td><.link navigate={~p"/users/#{user.id}"}>View</.link></td>
+      </tr>
+    <% end %>
+  </table>
+</Layouts.app>

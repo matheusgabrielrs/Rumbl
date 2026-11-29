@@ -1,0 +1,11 @@
+<Layouts.app flash={@flash}>
+  <h1>Todos os vídeos</h1>
+  <table id="videos">
+    <%= for video <- @videos do %>
+      <tr id={"video-#{video.id}"}>
+        <td><b>{video.title}</b> ({video.id})</td>
+        <td><.link navigate={~p"/videos/#{video.id}"}>Ver</.link></td>
+      </tr>
+    <% end %>
+  </table>
+</Layouts.app>
