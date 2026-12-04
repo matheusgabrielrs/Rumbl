@@ -1,0 +1,11 @@
+<Layouts.app flash={@flash}>
+  <h1>Edit User</h1>
+
+  <.form :let={f} for={@changeset} action={~p"/users/#{@user}"} method="put">
+    <.input field={f[:name]} type="text" label="Name" />
+    <.input field={f[:username]} type="text" label="Username" />
+
+    <.button type="submit" variant="primary">Save</.button>
+    <.button navigate={~p"/users"}>Cancel</.button>
+  </.form>
+</Layouts.app>

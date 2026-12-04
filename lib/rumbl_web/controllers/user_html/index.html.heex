@@ -1,12 +1,14 @@
 <Layouts.app flash={@flash}>
   <h1>Listing Users</h1>
-  
+
   <table>
     <%= for user <- @users do %>
       <tr>
         <td><b>{first_name(user)}</b> ({user.id})</td>
-        
-        <td><.link navigate={~p"/users/#{user.id}"}>View</.link></td>
+
+        <td><.link navigate={~p"/users/#{user.id}"} class="px-3">View</.link></td>
+        <td><.link navigate={~p"/users/#{user.id}/edit"} class="px-3">Edit</.link></td>
+        <td><.link href={~p"/users/#{user.id}"} method="delete" data-confirm="Tem certeza que deseja excluir este usuário?" class="px-3">Delete</.link></td>
       </tr>
     <% end %>
   </table>
