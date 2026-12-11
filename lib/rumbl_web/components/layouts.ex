@@ -9,7 +9,7 @@ defmodule RumblWeb.Layouts do
   # The default root.html.heex file contains the HTML
   # skeleton of your application, namely HTML headers
   # and other static content.
-  embed_templates "layouts/*"
+  embed_templates("layouts/*")
 
   @doc """
   Renders your app layout.
@@ -25,18 +25,28 @@ defmodule RumblWeb.Layouts do
       </Layouts.app>
 
   """
-  attr :flash, :map, required: true, doc: "the map of flash messages"
+  attr(:flash, :map, required: true, doc: "the map of flash messages")
 
-  attr :current_scope, :map,
-    default: nil,
-    doc: "the current [scope](https://phoenix.hexdocs.pm/scopes.html)"
+  attr(:current_user, :map, default: nil)
 
-  slot :inner_block, required: true
+  slot(:inner_block, required: true)
 
   def app(assigns) do
     ~H"""
-    <header>
-      <!-- Logotipo e navegação -->
+    <header class="px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <nav class="flex items-center gap-4">
+          <%= if @current_user do %>
+          <span>{@current_user.username}</span>
+          <.link href={~p"/sessions/#{@current_user}"} method="delete" class="text-red-600">
+            Log out
+          </.link>
+          <% else %>
+          <.link navigate={~p"/users/new"}>Register</.link>
+          <.link navigate={~p"/sessions/new"}>Log in</.link>
+          <% end %>
+        </nav>
+      </div>
     </header>
     <main>
       <div class="mx-auto max-w-2xl space-y-4">
@@ -58,8 +68,8 @@ defmodule RumblWeb.Layouts do
 
       <.flash_group flash={@flash} />
   """
-  attr :flash, :map, required: true, doc: "the map of flash messages"
-  attr :id, :string, default: "flash-group", doc: "the optional id of flash container"
+  attr(:flash, :map, required: true, doc: "the map of flash messages")
+  attr(:id, :string, default: "flash-group", doc: "the optional id of flash container")
 
   def flash_group(assigns) do
     ~H"""

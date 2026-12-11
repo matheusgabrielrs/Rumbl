@@ -1,5 +1,4 @@
-<h1>New User</h1>
-
+<Layouts.app flash={@flash} current_user={@current_user}>
 <%= if @changeset.action do %>
   <div class="alert alert-danger">
     <p>Oops, something went wrong! Please check errors.</p>
@@ -14,8 +13,11 @@
   <div>
     <.input field={f[:username]} type="text" placeholder="Username" />
   </div>
-
+  <div>
+    <.input field={f[:password]} type="password" placeholder="Password" />
+  </div>
   <div>
     <.button type="submit">Create User</.button>
   </div>
 </.form>
+</Layouts.app>

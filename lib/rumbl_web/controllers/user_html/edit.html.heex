@@ -1,4 +1,4 @@
-<Layouts.app flash={@flash}>
+<Layouts.app flash={@flash} current_user={@current_user}>
   <h1>Edit User</h1>
 
   <.form :let={f} for={@changeset} action={~p"/users/#{@user}"} method="put">

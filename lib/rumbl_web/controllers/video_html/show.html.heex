@@ -1,4 +1,4 @@
-<Layouts.app flash={@flash}>
+<Layouts.app flash={@flash} current_user={@current_user}>
   <h1>{@video.title}</h1>
 
   <%= if src = embed_url(@video) do %>
